@@ -34,8 +34,16 @@ Rails.application.configure do
   # Make template changes take effect immediately.
   config.action_mailer.perform_caching = false
 
+  # Enable email previews at /rails/mailers
+  config.action_mailer.show_previews = true
+
   # Set localhost to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: "localhost", port: 3000 }
+
+  # Use MailerSend for delivery when API token is available
+  if ENV["MAILERSEND_API_TOKEN"].present?
+    config.action_mailer.delivery_method = :mailersend
+  end
 
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
