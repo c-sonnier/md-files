@@ -21,7 +21,7 @@ That's it. No "AI-powered curation engine." No "machine learning recommendation 
 We've got subdomains. Because subdomains are cool and the year is apparently 1999 again:
 
 - **[claude.md-files.com](https://claude.md-files.com)** — Claude prompts, CLAUDE.md files, and configuration for the only AI assistant that reads instructions
-- **[agent.md-files.com](https://agent.md-files.com)** — Autonomous agent playbooks for when you want your computer to do things while you touch grass
+- **[agents.md-files.com](https://agents.md-files.com)** — Autonomous agent playbooks for when you want your computer to do things while you touch grass
 - **[system.md-files.com](https://system.md-files.com)** — System prompts and defaults, the invisible hand that guides your AI
 - **[tools.md-files.com](https://tools.md-files.com)** — Tool schemas and integration guides, because even robots need instruction manuals
 

@@ -9,7 +9,7 @@ Create a static landing page for md-files.com where users can:
 - Understand what the site is
 - Browse subdomains like:
   - claude.md-files.com
-  - agent.md-files.com
+  - agents.md-files.com
   - system.md-files.com
 - Be encouraged to contribute their own markdown files
 
@@ -64,7 +64,7 @@ Monospace content explaining:
 Title: “Directory Listing”
 Clickable folder-style entries:
 - claude.md-files.com
-- agent.md-files.com
+- agents.md-files.com
 - system.md-files.com (coming soon)
 - tools.md-files.com (coming soon)
 

@@ -7,8 +7,8 @@ categories = [
     position: 1
   },
   {
-    name: "Agent",
-    slug: "agent",
+    name: "Agents",
+    slug: "agents",
     description: "Autonomous agent instructions, policies, and playbooks.",
     position: 2
   },
