@@ -5,6 +5,7 @@ class UsersController < ApplicationController
 
   def show
     @md_files = @user.md_files.includes(:category, :tags).order(created_at: :desc).limit(20)
+    preload_user_stars(@md_files)
   end
 
   def edit

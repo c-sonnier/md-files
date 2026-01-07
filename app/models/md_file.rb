@@ -14,7 +14,8 @@ class MdFile < ApplicationRecord
   scope :popular, -> { order(stars_count: :desc) }
   scope :by_category, ->(category) { where(category: category) }
   scope :search, ->(query) {
-    where("title LIKE :q OR description LIKE :q OR content LIKE :q", q: "%#{query}%")
+    sanitized = sanitize_sql_like(query)
+    where("title LIKE :q OR description LIKE :q", q: "%#{sanitized}%")
   }
 
   def starred_by?(user)

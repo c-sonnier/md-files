@@ -4,11 +4,12 @@ class MdFilesController < ApplicationController
   before_action :authorize_owner, only: [:edit, :update, :destroy]
 
   def index
-    scope = base_scope.includes(:user, :tags).recent
+    scope = base_scope.includes(:user, :tags, :category).recent
     scope = scope.joins(:tags).where(tags: { name: params[:tag] }) if params[:tag].present?
     scope = scope.search(params[:q]) if params[:q].present?
     @pagy, @md_files = pagy(:offset, scope)
     @tags = Tag.joins(:md_files).merge(base_scope).distinct.popular.limit(20)
+    preload_user_stars(@md_files)
   end
 
   def show

@@ -28,9 +28,7 @@ class SessionsController < ApplicationController
     sign_in_token = SignInToken.find_valid(params[:token])
 
     if sign_in_token
-      user = User.find_or_create_by!(email: sign_in_token.email) do |u|
-        u.username = generate_username(sign_in_token.email)
-      end
+      user = find_or_create_user_with_retry(sign_in_token.email)
 
       sign_in(user, request: request)
       sign_in_token.destroy
@@ -50,6 +48,22 @@ class SessionsController < ApplicationController
 
   def redirect_if_signed_in
     redirect_to root_path if signed_in?
+  end
+
+  def find_or_create_user_with_retry(email, attempts: 3)
+    attempts.times do
+      user = User.find_or_create_by!(email: email) do |u|
+        u.username = generate_username(email)
+      end
+      return user
+    rescue ActiveRecord::RecordNotUnique
+      # Username collision due to race condition, retry with new username
+    end
+
+    # Final attempt without rescue - let it raise if still failing
+    User.find_or_create_by!(email: email) do |u|
+      u.username = generate_username(email)
+    end
   end
 
   def generate_username(email)

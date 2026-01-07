@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>md-files.com — Retro Design System Landing</title>
+  <meta name="description" content="A community archive for agent & Claude markdown files. Share claude.md, agent.md, and more." />
+
+  <style>
+    /* =========================
+       Retro UI (Win95-ish)
+       ========================= */
+
+    :root{
+      --win-gray: #c0c0c0;
+      --win-gray-dark: #808080;
+      --win-gray-darker: #404040;
+      --win-white: #ffffff;
+      --win-black: #000000;
+
+      --titlebar-blue: #000080;
+      --titlebar-blue-2: #0000a0;
+      --link-blue: #0000ff;
+      --visited-purple: #551a8b;
+
+      --success: #00ff00;
+      --danger: #ff0000;
+      --warning: #ffff00;
+
+      --shadow-inset: inset 1px 1px 0 var(--win-white), inset -1px -1px 0 var(--win-gray-dark);
+      --shadow-outset: 1px 1px 0 var(--win-white), -1px -1px 0 var(--win-gray-dark);
+      --bevel: 2px solid var(--win-gray-dark);
+    }
+
+    /* OS-y font stack */
+    html, body {
+      height: 100%;
+    }
+
+    body{
+      margin: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.55), rgba(255,255,255,0) 40%),
+        radial-gradient(circle at 70% 50%, rgba(255,255,255,0.35), rgba(255,255,255,0) 55%),
+        linear-gradient(#bdbdbd, #b8b8b8);
+      color: var(--win-black);
+      font-family: "MS Sans Serif", Tahoma, Verdana, Arial, sans-serif;
+      line-height: 1.25;
+    }
+
+    a { color: var(--link-blue); text-decoration: underline; }
+    a:visited { color: var(--visited-purple); }
+
+    .wrap{
+      max-width: 1080px;
+      margin: 24px auto;
+      padding: 0 16px 32px;
+    }
+
+    .grid{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 900px){
+      .grid.two{
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: start;
+      }
+      .grid.three{
+        grid-template-columns: 1fr 1fr 1fr;
+        align-items: start;
+      }
+    }
+
+    /* Window */
+    .window{
+      background: var(--win-gray);
+      border: 2px solid var(--win-black);
+      box-shadow: 2px 2px 0 var(--win-gray-darker);
+    }
+
+    .titlebar{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 8px;
+      color: var(--win-white);
+      background: linear-gradient(90deg, var(--titlebar-blue), var(--titlebar-blue-2));
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .titlebar .left{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .titlebar .appicon{
+      width: 14px;
+      height: 14px;
+      background: var(--win-white);
+      box-shadow: var(--shadow-inset);
+      border: 1px solid var(--win-gray-dark);
+    }
+
+    .titlebar .title{
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 13px;
+    }
+
+    .titlebar .controls{
+      display: flex;
+      gap: 4px;
+    }
+
+    .control-btn{
+      width: 16px;
+      height: 16px;
+      background: var(--win-gray);
+      border: 1px solid var(--win-black);
+      box-shadow: var(--shadow-inset);
+      position: relative;
+    }
+    .control-btn:before{
+      content: "";
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 8px;
+      height: 1px;
+      background: var(--win-black);
+      top: 9px;
+    }
+    .control-btn.max:before{
+      width: 8px; height: 6px; top: 4px;
+      border: 1px solid var(--win-black);
+      background: transparent;
+    }
+    .control-btn.close:before{
+      width: 9px; height: 9px; top: 3px;
+      background:
+        linear-gradient(45deg, transparent 45%, var(--win-black) 45%, var(--win-black) 55%, transparent 55%),
+        linear-gradient(-45deg, transparent 45%, var(--win-black) 45%, var(--win-black) 55%, transparent 55%);
+    }
+
+    .content{
+      padding: 14px;
+    }
+
+    .divider{
+      height: 2px;
+      background: var(--win-gray-dark);
+      box-shadow: inset 0 1px 0 var(--win-white);
+      margin: 12px 0;
+    }
+
+    /* Hero */
+    .hero-row{
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .big-icon{
+      width: 72px;
+      height: 72px;
+      background: var(--win-white);
+      border: 2px solid var(--win-black);
+      box-shadow: var(--shadow-inset);
+      display: grid;
+      place-items: center;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 32px;
+    }
+
+    .h1{
+      margin: 0;
+      font-family: "Arial Black", Arial, sans-serif;
+      letter-spacing: 0.5px;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1;
+      color: #f3f300; /* loud yellow like your screenshot */
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .subtitle{
+      margin: 8px 0 0;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .muted{
+      margin: 6px 0 0;
+      color: #111;
+      opacity: 0.85;
+      font-size: 13px;
+    }
+
+    .actions{
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Buttons (classic bevel) */
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--win-gray);
+      border: 2px solid var(--win-black);
+      box-shadow: var(--shadow-outset);
+      color: var(--win-black);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn:active{
+      box-shadow: var(--shadow-inset);
+      transform: translate(1px, 1px);
+    }
+
+    .btn.primary{
+      background: #001aa8;
+      color: var(--win-white);
+      border-color: #000;
+    }
+    .btn.ghost{
+      background: #d7d7d7;
+      color: #000;
+    }
+
+    .btn .kbd{
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 700;
+      background: #fff;
+      border: 1px solid #000;
+      padding: 0 4px;
+      height: 16px;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: var(--shadow-inset);
+      color: #000;
+    }
+
+    /* Ticker */
+    .ticker{
+      margin-top: 12px;
+      border: 2px solid var(--win-black);
+      background: #000;
+      color: #00ff66;
+      box-shadow: var(--shadow-inset);
+      overflow: hidden;
+      white-space: nowrap;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+    }
+
+    .ticker span{
+      display: inline-block;
+      padding: 8px 0;
+      animation: scroll 18s linear infinite;
+    }
+
+    @keyframes scroll{
+      from { transform: translateX(100%); }
+      to   { transform: translateX(-100%); }
+    }
+
+    /* Panels */
+    .panel{
+      background: #dcdcdc;
+      border: 2px solid var(--win-black);
+      box-shadow: var(--shadow-inset);
+      padding: 12px;
+    }
+
+    .panel h2{
+      margin: 0 0 8px;
+      font-family: "Arial Black", Arial, sans-serif;
+      font-size: 16px;
+    }
+
+    /* Directory items */
+    .dir{
+      display: grid;
+      gap: 10px;
+    }
+
+    .folder{
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      padding: 10px;
+      background: #efefef;
+      border: 2px solid var(--win-black);
+      box-shadow: var(--shadow-outset);
+      text-decoration: none;
+      color: #000;
+    }
+
+    .folder:active{
+      box-shadow: var(--shadow-inset);
+      transform: translate(1px,1px);
+    }
+
+    .folder .ico{
+      width: 34px;
+      height: 26px;
+      background:
+        linear-gradient(#ffd56a, #f0b43c);
+      border: 2px solid #000;
+      box-shadow: var(--shadow-inset);
+      position: relative;
+    }
+    .folder .ico:before{
+      content:"";
+      position:absolute;
+      left: 4px;
+      top: -7px;
+      width: 16px;
+      height: 10px;
+      background: #ffd56a;
+      border: 2px solid #000;
+      border-bottom: none;
+    }
+
+    .folder .name{
+      font-weight: 800;
+      font-size: 13px;
+      margin: 0;
+    }
+    .folder .desc{
+      margin: 4px 0 0;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    /* Control Panel button row */
+    .btnrow{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chip{
+      padding: 7px 10px;
+      border: 2px solid #000;
+      box-shadow: var(--shadow-outset);
+      font-weight: 800;
+      font-size: 12px;
+      user-select: none;
+    }
+    .chip:active{ box-shadow: var(--shadow-inset); transform: translate(1px,1px); }
+    .chip.default{ background: #e6e6e6; }
+    .chip.primary{ background: #001aa8; color: #fff; }
+    .chip.danger{ background: var(--danger); color: #fff; }
+    .chip.success{ background: #00aa00; color: #fff; }
+
+    /* Form-ish elements */
+    label{
+      font-weight: 800;
+      font-size: 12px;
+      display: block;
+      margin: 10px 0 4px;
+    }
+
+    input[type="text"]{
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      background: #fff;
+      border: 2px solid #000;
+      box-shadow: var(--shadow-inset);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .checkline{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .radio{
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Notepad / code preview */
+    pre{
+      margin: 0;
+      padding: 12px;
+      background: #fff;
+      border: 2px solid #000;
+      box-shadow: var(--shadow-inset);
+      overflow: auto;
+      font-size: 12px;
+      line-height: 1.35;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .meta{
+      margin-top: 8px;
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      opacity: 0.95;
+      font-weight: 700;
+    }
+
+    /* Hazard */
+    .hazard{
+      border: 2px solid #000;
+      background:
+        repeating-linear-gradient(135deg, #000 0 12px, #000 12px 18px, var(--warning) 18px 30px);
+      padding: 12px;
+      box-shadow: var(--shadow-outset);
+    }
+    .hazard .inner{
+      background: #222;
+      color: #f3f300;
+      border: 2px solid #000;
+      padding: 12px;
+      box-shadow: var(--shadow-inset);
+      text-align: center;
+      font-family: "Arial Black", Arial, sans-serif;
+      letter-spacing: 2px;
+    }
+    .hazard .inner small{
+      display: block;
+      margin-top: 6px;
+      letter-spacing: 0.5px;
+      font-family: "MS Sans Serif", Tahoma, sans-serif;
+      font-weight: 700;
+      color: #fff;
+      opacity: 0.95;
+    }
+
+    /* Netscape-ish nav */
+    .navline{
+      font-size: 13px;
+    }
+    .navlinks{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .smallprint{
+      margin-top: 10px;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    /* Utility */
+    .kicker{
+      display: inline-block;
+      padding: 2px 6px;
+      border: 1px solid #000;
+      background: #e9e9e9;
+      box-shadow: var(--shadow-inset);
+      font-weight: 800;
+      font-size: 11px;
+    }
+    .spacer6{ height: 6px; }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <!-- HERO WINDOW -->
+    <section class="window" aria-label="Hero window">
+      <div class="titlebar">
+        <div class="left">
+          <div class="appicon" aria-hidden="true"></div>
+          <div class="title">Welcome to md-files.com</div>
+        </div>
+        <div class="controls" aria-hidden="true">
+          <div class="control-btn min"></div>
+          <div class="control-btn max"></div>
+          <div class="control-btn close"></div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="hero-row">
+          <div class="big-icon" aria-hidden="true">.md</div>
+
+          <div>
+            <h1 class="h1">MD-FILES.COM</h1>
+            <p class="subtitle">The community archive for agent &amp; Claude markdown files.</p>
+            <p class="muted">
+              Share reusable <b>claude.md</b>, <b>agent.md</b>, and other configs people actually use.
+              <span class="kicker">No fluff</span> <span class="kicker">Just markdown</span>
+            </p>
+
+            <div class="actions">
+              <a class="btn primary" href="#browse">BROWSE FILES <span class="kbd">B</span></a>
+              <a class="btn ghost" href="#submit">SUBMIT YOUR FILE <span class="kbd">S</span></a>
+              <a class="btn" href="#learn">LEARN MORE</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="ticker" role="status" aria-label="Site ticker">
+          <span>
+            • NEW: claude.md-files.com • agent.md-files.com • PROMPT SHARING IS BACK • ZERO BORDER-RADIUS •
+            BEST VIEWED WITH YOUR FAVORITE LLM •
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <div class="spacer6"></div>
+
+    <!-- MID SECTION -->
+    <section class="grid two" id="learn">
+      <!-- README WINDOW -->
+      <div class="window">
+        <div class="titlebar">
+          <div class="left">
+            <div class="appicon" aria-hidden="true"></div>
+            <div class="title">README.txt</div>
+          </div>
+          <div class="controls" aria-hidden="true">
+            <div class="control-btn min"></div>
+            <div class="control-btn max"></div>
+            <div class="control-btn close"></div>
+          </div>
+        </div>
+
+        <div class="content">
+          <div class="panel">
+            <h2>What is md-files.com?</h2>
+            <div class="divider"></div>
+
+            <pre aria-label="README text">
+md-files.com is a shared library of markdown files used by:
+- Claude (claude.md)
+- AI agents (agent.md)
+- prompt systems
+- tool instructions
+
+Fork less. Reuse more.
+
+The idea:
+Every subdomain is a curated directory.
+            </pre>
+
+            <div class="meta">
+              <span>• Versionable</span>
+              <span>• Auditable</span>
+              <span>• Forkable</span>
+              <span>• Copy/pasteable</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIRECTORY WINDOW -->
+      <div class="window" id="browse">
+        <div class="titlebar">
+          <div class="left">
+            <div class="appicon" aria-hidden="true"></div>
+            <div class="title">Directory Listing</div>
+          </div>
+          <div class="controls" aria-hidden="true">
+            <div class="control-btn min"></div>
+            <div class="control-btn max"></div>
+            <div class="control-btn close"></div>
+          </div>
+        </div>
+
+        <div class="content">
+          <div class="dir" aria-label="Subdomain directories">
+            <a class="folder" href="#" onclick="return false;">
+              <div class="ico" aria-hidden="true"></div>
+              <div>
+                <p class="name">claude.md-files.com</p>
+                <p class="desc">Shared Claude system prompts, workflows, and project rules.</p>
+              </div>
+            </a>
+
+            <a class="folder" href="#" onclick="return false;">
+              <div class="ico" aria-hidden="true"></div>
+              <div>
+                <p class="name">agent.md-files.com</p>
+                <p class="desc">Autonomous agent instructions, policies, and playbooks.</p>
+              </div>
+            </a>
+
+            <a class="folder" href="#" onclick="return false;">
+              <div class="ico" aria-hidden="true"></div>
+              <div>
+                <p class="name">system.md-files.com</p>
+                <p class="desc">Base system prompts &amp; defaults (coming soon).</p>
+              </div>
+            </a>
+
+            <a class="folder" href="#" onclick="return false;">
+              <div class="ico" aria-hidden="true"></div>
+              <div>
+                <p class="name">tools.md-files.com</p>
+                <p class="desc">Tool schemas + usage docs (coming soon).</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="divider"></div>
+
+          <p class="navline">
+            <b>Tip:</b> treat each file like a reusable module.
+            Add context, constraints, and examples.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="spacer6"></div>
+
+    <!-- CONTROL PANEL + NOTEPAD -->
+    <section class="grid two">
+      <!-- CONTROL PANEL WINDOW -->
+      <div class="window">
+        <div class="titlebar">
+          <div class="left">
+            <div class="appicon" aria-hidden="true"></div>
+            <div class="title">Control Panel</div>
+          </div>
+          <div class="controls" aria-hidden="true">
+            <div class="control-btn min"></div>
+            <div class="control-btn max"></div>
+            <div class="control-btn close"></div>
+          </div>
+        </div>
+
+        <div class="content">
+          <div class="panel">
+            <h2>Why use md-files?</h2>
+            <div class="divider"></div>
+
+            <div class="btnrow" aria-label="Modes">
+              <div class="chip default" role="button" tabindex="0">DEFAULT</div>
+              <div class="chip primary" role="button" tabindex="0">PRIMARY</div>
+              <div class="chip danger" role="button" tabindex="0">DANGER</div>
+              <div class="chip success" role="button" tabindex="0">SUCCESS</div>
+            </div>
+
+            <label for="username">Username:</label>
+            <input id="username" type="text" placeholder="Enter name..." />
+
+            <label for="file">Favorite file:</label>
+            <input id="file" type="text" placeholder="claude.md" />
+
+            <div class="checkline">
+              <input id="remember" type="checkbox" checked />
+              <label for="remember" style="margin:0;font-weight:800;">Remember my config</label>
+            </div>
+
+            <div class="radio" role="group" aria-label="Connection mode">
+              <span><input type="radio" name="conn" checked /> Dial-up (56k)</span>
+              <span><input type="radio" name="conn" /> ISDN</span>
+              <span><input type="radio" name="conn" /> “It’s 2026”</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <ul style="margin:0; padding-left: 18px; font-weight:700; font-size:13px;">
+              <li>Share reusable agent configs</li>
+              <li>Learn from real-world setups</li>
+              <li>Versionable, auditable, forkable</li>
+              <li>No SaaS lock-in — it’s just markdown</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTEPAD WINDOW -->
+      <div class="window" aria-label="Notepad preview">
+        <div class="titlebar">
+          <div class="left">
+            <div class="appicon" aria-hidden="true"></div>
+            <div class="title">claude.md — Notepad</div>
+          </div>
+          <div class="controls" aria-hidden="true">
+            <div class="control-btn min"></div>
+            <div class="control-btn max"></div>
+            <div class="control-btn close"></div>
+          </div>
+        </div>
+
+        <div class="content">
+          <pre aria-label="Sample claude.md">
+# Claude Project Instructions
+
+- Always respond with structured markdown
+- Ask clarifying questions when needed
+- Prefer explicit schemas
+- Do not hallucinate APIs
+
+## Tools
+- ReadFile
+- Search
+- WriteFile
+
+## Output format
+- Use headings
+- Use bullets
+- Include action items when relevant
+          </pre>
+
+          <div class="meta">
+            <span>Shared by @chris</span>
+            <span>• 42 forks</span>
+            <span>• Updated 2 days ago</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="spacer6"></div>
+
+    <!-- HAZARD CTA -->
+    <section class="window" id="submit" aria-label="Contribution callout">
+      <div class="titlebar">
+        <div class="left">
+          <div class="appicon" aria-hidden="true"></div>
+          <div class="title">WARNING: COOL ZONE</div>
+        </div>
+        <div class="controls" aria-hidden="true">
+          <div class="control-btn min"></div>
+          <div class="control-btn max"></div>
+          <div class="control-btn close"></div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="hazard">
+          <div class="inner">
+            CONTRIBUTIONS OPEN
+            <small>Got a claude.md or agent.md that actually works? Share it with the world.</small>
+            <div class="spacer6"></div>
+            <div class="actions" style="justify-content:center;">
+              <a class="btn primary" href="#" onclick="return false;">UPLOAD FILE</a>
+              <a class="btn" href="#" onclick="return false;">VIEW CONTRIBUTING.md</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="spacer6"></div>
+
+    <!-- NAV WINDOW -->
+    <footer class="window" aria-label="Navigation">
+      <div class="titlebar">
+        <div class="left">
+          <div class="appicon" aria-hidden="true"></div>
+          <div class="title">Netscape Navigator</div>
+        </div>
+        <div class="controls" aria-hidden="true">
+          <div class="control-btn min"></div>
+          <div class="control-btn max"></div>
+          <div class="control-btn close"></div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="panel">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            <div style="font-weight:800;">Webring Navigation:</div>
+            <div class="kicker">best viewed in your favorite LLM</div>
+          </div>
+
+          <div class="navlinks" aria-label="Footer links">
+            <a href="#browse">Previous Site</a>
+            <span>|</span>
+            <a href="#browse">List Sites</a>
+            <span>|</span>
+            <a href="#submit">Next Site</a>
+            <span>|</span>
+            <a href="#" onclick="return false;">Email Webmaster</a>
+          </div>
+
+          <div class="divider"></div>
+
+          <div style="display:grid; gap:6px;">
+            <div><b>Cool Links:</b></div>
+            <div>• <a href="#browse">Browse Files</a> <span class="kicker">NEW!</span></div>
+            <div>• <a href="#submit">Submit File</a></div>
+            <div>• <a href="#" onclick="return false;">GitHub Repo</a></div>
+            <div>• <a href="#" onclick="return false;">Under Construction</a> (visited)</div>
+          </div>
+
+          <div class="smallprint">
+            © 2026 md-files.com — Zero border-radius. Zero VC funding. Zero excuses.
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

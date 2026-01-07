@@ -7,8 +7,9 @@
 # Ignore bundler config.
 /.bundle
 
-# Ignore all environment files.
+# Ignore all environment files except the example.
 /.env*
+!/.env.example
 
 # Ignore all logfiles and tempfiles.
 /log/*
@@ -28,11 +29,48 @@
 !/tmp/storage/
 !/tmp/storage/.keep
 
+# Ignore SQLite databases.
+*.sqlite3
+*.sqlite3-*
+
 /public/assets
 
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 
-
 /app/assets/builds/*
 !/app/assets/builds/.keep
+
+# Ignore vendored gems.
+/vendor/bundle
+
+# Ignore node modules.
+/node_modules
+
+# Ignore debugger history.
+.byebug_history
+
+# Ignore coverage reports.
+/coverage
+
+# Ignore macOS files.
+.DS_Store
+
+# Ignore IDE/editor directories.
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Ignore Solid Queue/Cache/Cable local data.
+/.solid
+
+# Ignore Playwright MCP.
+/.playwright-mcp
+
+# Ignore AI assistant directories.
+/.claude
+/.clavix
+/.cursor
+/.opencode
+/todos
