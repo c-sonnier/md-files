@@ -1,0 +1,38 @@
+<% content_for :title, page_title(@user.username) %>
+
+<%= render "shared/window", title: @user.username do %>
+  <div class="panel user-profile">
+    <div class="user-header">
+      <h2><%= @user.username %></h2>
+      <% if @user.x_handle.present? %>
+        <p class="x-link">
+          <%= link_to "@#{@user.x_handle}", "https://x.com/#{@user.x_handle}", target: "_blank" %>
+        </p>
+      <% end %>
+      <% if @user.bio.present? %>
+        <p class="bio"><%= @user.bio %></p>
+      <% end %>
+      <p class="stats">
+        <strong><%= @user.md_files.count %></strong> files ·
+        <strong><%= @user.md_files.sum(:stars_count) %></strong> total stars
+      </p>
+      <% if current_user == @user %>
+        <p><%= link_to "Edit Profile", edit_user_path(@user.username), class: "btn" %></p>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+
+<%= render "shared/window", title: "Files by #{@user.username}" do %>
+  <div class="panel">
+    <% if @md_files.any? %>
+      <div class="file-list">
+        <% @md_files.each do |md_file| %>
+          <%= render "md_files/file_card", md_file: md_file %>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="empty-state">No files yet.</p>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,18 @@
+<%= turbo_frame_tag dom_id(md_file, :star) do %>
+  <% if signed_in? %>
+    <% if md_file.starred_by?(current_user) %>
+      <% star = current_user.stars.find_by(md_file: md_file) %>
+      <%= button_to star_path(star), method: :delete, class: "star-btn starred" do %>
+        ⭐ <%= md_file.stars_count %>
+      <% end %>
+    <% else %>
+      <%= button_to stars_path(md_file_id: md_file.id), method: :post, class: "star-btn" do %>
+        ☆ <%= md_file.stars_count %>
+      <% end %>
+    <% end %>
+  <% else %>
+    <%= link_to new_session_path(return_to: request.fullpath, reason: "star"), class: "star-btn", data: { turbo_frame: "_top" } do %>
+      ☆ <%= md_file.stars_count %>
+    <% end %>
+  <% end %>
+<% end %>

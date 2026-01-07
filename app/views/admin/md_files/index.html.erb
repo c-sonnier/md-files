@@ -1,0 +1,40 @@
+<% content_for :title, page_title("Manage Files") %>
+
+<%= render "shared/window", title: "All Files" do %>
+  <div class="panel">
+    <p><%= link_to "← Back to Dashboard", admin_root_path, class: "btn" %></p>
+
+    <% if @md_files.any? %>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Stars</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @md_files.each do |file| %>
+            <tr>
+              <td><%= link_to file.title, md_file_path(file) %></td>
+              <td><%= link_to file.user.username, user_path(file.user.username) %></td>
+              <td><%= file.category.name %></td>
+              <td><%= file.stars_count %></td>
+              <td><%= file.created_at.strftime("%b %d, %Y") %></td>
+              <td>
+                <%= button_to "Delete", admin_md_file_path(file), method: :delete, class: "btn btn-sm btn-danger", data: { confirm: "Are you sure?" } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+
+      <%== @pagy.series_nav %>
+    <% else %>
+      <p class="empty-state">No files yet.</p>
+    <% end %>
+  </div>
+<% end %>

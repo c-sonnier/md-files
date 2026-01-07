@@ -1,0 +1,42 @@
+<nav class="taskbar" role="navigation" aria-label="Main navigation">
+  <div class="taskbar-left">
+    <a href="<%= main_domain_url %>" class="start-btn" aria-label="Go to md-files.com home">
+      <span class="start-icon" aria-hidden="true">.md</span>
+      <span class="start-text">md-files</span>
+    </a>
+
+    <div class="taskbar-divider" aria-hidden="true"></div>
+
+    <%# Desktop: show all tabs %>
+    <div class="subdomain-tabs desktop-only">
+      <% Category.ordered.each do |category| %>
+        <a href="<%= subdomain_url_for(category) %>"
+           class="tab-btn <%= 'active' if current_category == category %>"
+           aria-current="<%= 'page' if current_category == category %>">
+          <%= category.slug %>
+        </a>
+      <% end %>
+    </div>
+
+    <%# Mobile: dropdown menu %>
+    <div class="subdomain-dropdown mobile-only">
+      <button class="tab-btn dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+        <%= current_category&.slug || "Categories" %>
+        <span aria-hidden="true">▼</span>
+      </button>
+      <div class="dropdown-menu" role="menu">
+        <% Category.ordered.each do |category| %>
+          <a href="<%= subdomain_url_for(category) %>"
+             class="dropdown-item <%= 'active' if current_category == category %>"
+             role="menuitem">
+            <%= category.slug %>.md-files.com
+          </a>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="taskbar-right">
+    <%= render "shared/user_menu" %>
+  </div>
+</nav>

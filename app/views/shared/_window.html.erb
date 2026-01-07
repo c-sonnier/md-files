@@ -1,0 +1,16 @@
+<section class="window" aria-label="<%= title %>">
+  <div class="titlebar">
+    <div class="left">
+      <div class="appicon" aria-hidden="true"></div>
+      <div class="title"><%= title %></div>
+    </div>
+    <div class="controls" aria-hidden="true">
+      <div class="control-btn min"></div>
+      <div class="control-btn max"></div>
+      <div class="control-btn close"></div>
+    </div>
+  </div>
+  <div class="content">
+    <%= yield %>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+<%= link_to md_file_path(md_file), class: "file-card" do %>
+  <div class="file-title"><%= md_file.title %></div>
+  <% if md_file.description.present? %>
+    <div class="file-desc"><%= truncate(md_file.description, length: 100) %></div>
+  <% end %>
+  <div class="file-meta">
+    <span>by @<%= md_file.user.username %></span>
+    <span>⭐ <%= md_file.stars_count %></span>
+    <span><%= md_file.category.name %></span>
+    <span><%= time_ago_in_words(md_file.created_at) %> ago</span>
+  </div>
+  <% if md_file.tags.any? %>
+    <div class="tags" style="margin-top: 6px;">
+      <% md_file.tags.first(3).each do |tag| %>
+        <span class="tag"><%= tag.name %></span>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

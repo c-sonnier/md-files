@@ -1,0 +1,57 @@
+<% content_for :title, page_title(@md_file.title) %>
+
+<div class="navline" style="margin-bottom: 12px;">
+  <%= link_to "Files", md_files_path, class: "btn" %>
+  <% if @md_file.category %>
+    <span style="margin: 0 4px;">›</span>
+    <span class="kicker"><%= @md_file.category.name %></span>
+  <% end %>
+  <span style="margin: 0 4px;">›</span>
+  <span class="kicker"><%= truncate(@md_file.title, length: 30) %></span>
+</div>
+
+<%= render "shared/window", title: @md_file.title do %>
+  <div class="panel" style="margin-bottom: 12px;">
+    <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 10px;">
+      <div>
+        <div class="meta">
+          <span>by <%= link_to "@#{@md_file.user.username}", user_path(@md_file.user) %></span>
+          <span>in <%= @md_file.category.name %></span>
+          <span><%= time_ago_in_words(@md_file.created_at) %> ago</span>
+        </div>
+        <% if @md_file.description.present? %>
+          <p class="muted" style="margin-top: 8px;"><%= @md_file.description %></p>
+        <% end %>
+        <% if @md_file.tags.any? %>
+          <div class="tags" style="margin-top: 8px;">
+            <% @md_file.tags.each do |tag| %>
+              <%= link_to tag.name, md_files_path(tag: tag.name), class: "tag" %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+      <div class="actions">
+        <%= render "stars/button", md_file: @md_file %>
+        <% if current_user == @md_file.user || current_user&.admin? %>
+          <%= link_to "EDIT", edit_md_file_path(@md_file), class: "btn" %>
+          <%= button_to "DELETE", md_file_path(@md_file), method: :delete, class: "btn danger", data: { turbo_confirm: "Are you sure?" } %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div data-controller="toggle-view clipboard" data-clipboard-content-value="<%= @md_file.content %>">
+    <div class="toggle-group" style="margin-bottom: 12px;">
+      <button class="toggle-btn active" data-toggle-view-target="renderedBtn" data-action="click->toggle-view#showRendered">Rendered</button>
+      <button class="toggle-btn" data-toggle-view-target="rawBtn" data-action="click->toggle-view#showRaw">Raw</button>
+      <button class="btn" style="margin-left: auto;" data-clipboard-target="button" data-action="click->clipboard#copy">Copy</button>
+      <%= link_to "Download", raw_md_file_path(@md_file, format: :md), class: "btn", download: "#{@md_file.title.parameterize}.md" %>
+    </div>
+
+    <div data-toggle-view-target="rendered" class="markdown-content">
+      <%= markdown(@md_file.content) %>
+    </div>
+
+    <pre data-toggle-view-target="raw" class="hidden"><%= @md_file.content %></pre>
+  </div>
+<% end %>

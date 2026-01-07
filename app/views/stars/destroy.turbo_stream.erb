@@ -1,0 +1,3 @@
+<%= turbo_stream.replace dom_id(@md_file, :star) do %>
+  <%= render "stars/button", md_file: @md_file.reload %>
+<% end %>

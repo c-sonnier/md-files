@@ -1,0 +1,7 @@
+<% content_for :title, page_title("Edit Category") %>
+
+<%= render "shared/window", title: "Edit Category" do %>
+  <div class="panel">
+    <%= render "form", category: @category %>
+  </div>
+<% end %>

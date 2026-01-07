@@ -1,0 +1,21 @@
+<%= render "shared/window", title: "Sign In to md-files.com" do %>
+  <div class="panel">
+    <h2>Enter your email</h2>
+    <div class="divider"></div>
+
+    <p class="muted" style="margin-bottom: 12px;">
+      We'll send you a magic link to sign in. No password needed.
+    </p>
+
+    <%= form_with url: session_path, method: :post do |f| %>
+      <label for="email">Email Address:</label>
+      <%= f.email_field :email, placeholder: "you@example.com", autofocus: true, required: true %>
+
+      <div class="spacer12"></div>
+
+      <div class="actions">
+        <%= f.submit "SEND MAGIC LINK", class: "btn primary" %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

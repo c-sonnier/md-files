@@ -1,0 +1,18 @@
+<% content_for :title, page_title("Submit File") %>
+
+<div class="navline" style="margin-bottom: 12px;">
+  <%= link_to "Files", md_files_path, class: "btn" %>
+  <span style="margin: 0 4px;">›</span>
+  <span class="kicker">New File</span>
+</div>
+
+<%= render "shared/window", title: "Submit New File" do %>
+  <div class="panel">
+    <% if current_category %>
+      <p class="muted" style="margin-bottom: 12px;">
+        Submitting to: <strong><%= current_category.name %></strong>
+      </p>
+    <% end %>
+    <%= render "form", md_file: @md_file %>
+  </div>
+<% end %>

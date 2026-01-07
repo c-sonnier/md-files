@@ -1,0 +1,31 @@
+<%= form_with model: md_file do |f| %>
+  <% if md_file.errors.any? %>
+    <div class="flash alert" style="margin-bottom: 12px;">
+      <strong><%= pluralize(md_file.errors.count, "error") %> prevented this file from being saved:</strong>
+      <ul style="margin: 8px 0 0; padding-left: 20px;">
+        <% md_file.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <label for="md_file_title">Title:</label>
+  <%= f.text_field :title, placeholder: "My Awesome Prompt", required: true %>
+
+  <label for="md_file_description">Description (optional):</label>
+  <%= f.text_field :description, placeholder: "A brief description of what this file does..." %>
+
+  <label for="md_file_tag_list">Tags (comma-separated):</label>
+  <%= f.text_field :tag_list, value: md_file.tags.pluck(:name).join(", "), placeholder: "rails, react, openai" %>
+
+  <label for="md_file_content">Content:</label>
+  <%= f.text_area :content, placeholder: "# Your markdown content here...", rows: 20, required: true, style: "font-family: 'Courier New', monospace;" %>
+
+  <div class="spacer12"></div>
+
+  <div class="actions">
+    <%= f.submit md_file.persisted? ? "UPDATE FILE" : "SUBMIT FILE", class: "btn primary" %>
+    <%= link_to "Cancel", md_file.persisted? ? md_file_path(md_file) : md_files_path, class: "btn" %>
+  </div>
+<% end %>

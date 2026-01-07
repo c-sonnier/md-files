@@ -1,0 +1,83 @@
+<% content_for :title, page_title("Admin Dashboard") %>
+
+<%= render "shared/window", title: "Admin Dashboard" do %>
+  <div class="panel">
+    <div class="admin-stats">
+      <div class="stat-box">
+        <strong><%= @total_users %></strong>
+        <span>Users</span>
+      </div>
+      <div class="stat-box">
+        <strong><%= @total_files %></strong>
+        <span>Files</span>
+      </div>
+      <div class="stat-box">
+        <strong><%= @total_stars %></strong>
+        <span>Stars</span>
+      </div>
+    </div>
+
+    <nav class="admin-nav">
+      <%= link_to "Manage Categories", admin_categories_path, class: "btn" %>
+      <%= link_to "Manage Files", admin_md_files_path, class: "btn" %>
+    </nav>
+  </div>
+<% end %>
+
+<div class="admin-columns">
+  <%= render "shared/window", title: "Recent Files" do %>
+    <div class="panel">
+      <% if @recent_files.any? %>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Category</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @recent_files.each do |file| %>
+              <tr>
+                <td><%= link_to file.title, md_file_path(file) %></td>
+                <td><%= file.user.username %></td>
+                <td><%= file.category.name %></td>
+                <td><%= file.created_at.strftime("%b %d") %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <p class="empty-state">No files yet.</p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= render "shared/window", title: "Recent Users" do %>
+    <div class="panel">
+      <% if @recent_users.any? %>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Joined</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @recent_users.each do |user| %>
+              <tr>
+                <td><%= link_to user.username, user_path(user.username) %></td>
+                <td><%= user.email %></td>
+                <td><%= user.created_at.strftime("%b %d") %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <p class="empty-state">No users yet.</p>
+      <% end %>
+    </div>
+  <% end %>
+</div>

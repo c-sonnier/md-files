@@ -1,0 +1,74 @@
+<% content_for :title, page_title(current_category&.name || "All Files") %>
+
+<% if current_category %>
+  <%= render "shared/window", title: "#{current_category.slug}.md-files.com" do %>
+    <div class="index-header">
+      <div class="index-header-icon" aria-hidden="true">.md</div>
+      <div class="index-header-content">
+        <h1 class="index-header-title"><%= current_category.name.upcase %></h1>
+        <p class="muted"><%= current_category.description %></p>
+      </div>
+      <div class="index-header-actions">
+        <% if signed_in? %>
+          <%= link_to "SUBMIT FILE", new_md_file_path, class: "btn primary" %>
+        <% end %>
+        <%= link_to "← Back to Home", subdomain_url_for(current_category), class: "btn" %>
+      </div>
+    </div>
+  <% end %>
+  <div class="spacer12"></div>
+<% end %>
+
+<%= render "shared/window", title: current_category ? "Browse #{current_category.name} Files" : "All Files" do %>
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
+    <div>
+      <span class="kicker"><%= current_category&.md_files&.count || @md_files.total_count %> files</span>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <%= form_with url: md_files_path, method: :get, local: true, class: "search-form" do |f| %>
+        <%= f.search_field :q, value: params[:q], placeholder: "Search...", class: "form-control", style: "width: 200px;" %>
+        <%= f.submit "Search", class: "btn" %>
+      <% end %>
+      <% unless current_category %>
+        <% if signed_in? %>
+          <%= link_to "SUBMIT FILE", new_md_file_path, class: "btn primary" %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+
+  <% if @tags.any? %>
+    <div class="tags" style="margin-bottom: 12px;">
+      <% if params[:tag].present? %>
+        <%= link_to "All", md_files_path, class: "tag" %>
+      <% end %>
+      <% @tags.each do |tag| %>
+        <%= link_to tag.name, md_files_path(tag: tag.name), class: "tag #{'primary' if params[:tag] == tag.name}" %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="divider"></div>
+
+  <% if @md_files.any? %>
+    <div class="file-list">
+      <% @md_files.each do |file| %>
+        <%= render "md_files/file_card", md_file: file %>
+      <% end %>
+    </div>
+
+    <div class="pagination">
+      <%== @pagy.series_nav if @pagy.pages > 1 %>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <div class="empty-icon">📁</div>
+      <h3>No files yet</h3>
+      <p>Be the first to share a markdown file in this category!</p>
+      <% if signed_in? %>
+        <div class="spacer12"></div>
+        <%= link_to "SUBMIT FILE", new_md_file_path, class: "btn primary" %>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

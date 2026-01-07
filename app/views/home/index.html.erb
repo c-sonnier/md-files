@@ -1,0 +1,74 @@
+<% content_for :title, page_title %>
+
+<%= render "shared/window", title: "Welcome to md-files.com" do %>
+  <div class="hero-row">
+    <div class="big-icon" aria-hidden="true">.md</div>
+    <div>
+      <h1 class="h1">MD-FILES.COM</h1>
+      <p class="subtitle">The community archive for agent & Claude markdown files.</p>
+      <p class="muted">
+        Share reusable <b>claude.md</b>, <b>agent.md</b>, and other configs people actually use.
+        <span class="kicker">No fluff</span> <span class="kicker">Just markdown</span>
+      </p>
+      <div class="actions">
+        <% if signed_in? %>
+          <%= link_to "SUBMIT FILE", new_md_file_path, class: "btn primary" %>
+        <% else %>
+          <%= link_to "SIGN IN TO SUBMIT", new_session_path, class: "btn primary" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<div class="spacer12"></div>
+
+<div class="grid two">
+  <%= render "shared/window", title: "Directory Listing" do %>
+    <div class="dir">
+      <% @categories.each do |category| %>
+        <a class="folder" href="<%= subdomain_url_for(category) %>">
+          <div class="ico" aria-hidden="true"></div>
+          <div>
+            <p class="name"><%= category.slug %>.md-files.com</p>
+            <p class="desc"><%= category.description %></p>
+          </div>
+        </a>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= render "shared/window", title: "Recent Files" do %>
+    <% if @recent_files.any? %>
+      <div class="file-list">
+        <% @recent_files.each do |file| %>
+          <%= render "md_files/file_card", md_file: file %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <div class="empty-icon">📁</div>
+        <h3>No files yet</h3>
+        <p>Be the first to share a markdown file!</p>
+      </div>
+    <% end %>
+  <% end %>
+</div>
+
+<div class="spacer12"></div>
+
+<%= render "shared/window", title: "Most Starred" do %>
+  <% if @popular_files.any? %>
+    <div class="file-list">
+      <% @popular_files.first(5).each do |file| %>
+        <%= render "md_files/file_card", md_file: file %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <div class="empty-icon">⭐</div>
+      <h3>No starred files yet</h3>
+      <p>Star your favorites to see them here.</p>
+    </div>
+  <% end %>
+<% end %>

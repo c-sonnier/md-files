@@ -1,0 +1,15 @@
+<% content_for :title, page_title("Edit #{@md_file.title}") %>
+
+<div class="navline" style="margin-bottom: 12px;">
+  <%= link_to "Files", md_files_path, class: "btn" %>
+  <span style="margin: 0 4px;">›</span>
+  <%= link_to truncate(@md_file.title, length: 30), md_file_path(@md_file), class: "btn" %>
+  <span style="margin: 0 4px;">›</span>
+  <span class="kicker">Edit</span>
+</div>
+
+<%= render "shared/window", title: "Edit File" do %>
+  <div class="panel">
+    <%= render "form", md_file: @md_file %>
+  </div>
+<% end %>
